@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "nes",
+  "title": "NES",
+  "shortTitle": "NES",
+  "order": 10,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "fceumm"
+  }
+}

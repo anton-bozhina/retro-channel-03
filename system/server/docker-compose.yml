@@ -1,0 +1,19 @@
+services:
+  retro-static:
+    image: ${RETRO_NGINX_IMAGE:?set RETRO_NGINX_IMAGE}
+    restart: unless-stopped
+    command: ["nginx", "-g", "daemon off;", "-c", "/srv/retro/system/server/nginx.conf"]
+    volumes:
+      - type: bind
+        source: ${RETRO_ROOT:?set RETRO_ROOT}
+        target: /srv/retro
+        read_only: true
+        bind:
+          create_host_path: false
+    networks:
+      - npm
+
+networks:
+  npm:
+    external: true
+    name: ${NPM_NETWORK:?set NPM_NETWORK}

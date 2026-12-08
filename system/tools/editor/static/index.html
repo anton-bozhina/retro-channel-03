@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор коллекции · Retro Channel 03</title>
+  <link rel="stylesheet" href="/editor.css">
+  <script src="/editor.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div><p class="brand">Retro Channel 03</p><h1>Редактор коллекции</h1></div>
+    <button id="settings" type="button">Источники</button>
+  </header>
+  <p id="status" class="status" role="status" aria-live="polite">Читаем карточки…</p>
+  <main id="workspace">
+    <aside class="queue" aria-label="Очередь игр">
+      <div class="filters">
+        <label>Консоль <select id="platform"><option value="">Все консоли</option></select></label>
+        <label>Найти в коллекции <input type="search" id="filter"></label>
+        <label class="checkbox"><input type="checkbox" id="incomplete"> Только незаполненные</label>
+      </div>
+      <p id="count" class="muted"></p>
+      <ul id="queue"></ul>
+    </aside>
+    <article class="game" id="game" hidden>
+      <div class="game-header">
+        <div><p class="brand" id="game-meta"></p><h2 id="title"></h2></div>
+        <div class="actions">
+          <button type="button" id="skip">Пропустить</button>
+          <button type="button" id="save" class="primary">Сохранить и дальше</button>
+        </div>
+      </div>
+      <section aria-labelledby="cover-heading">
+        <h3 id="cover-heading">Обложка</h3>
+        <div class="cover-layout">
+          <div id="current-cover"></div>
+          <div>
+            <form id="cover-search" class="inline-form">
+              <label>Поиск в SteamGridDB <input type="search" id="query" maxlength="180" required></label>
+              <button type="submit">Найти</button>
+            </form>
+            <p id="cover-status" class="muted" role="status"></p>
+            <div id="matches" class="matches"></div>
+            <div id="covers" class="gallery covers"></div>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="description-heading">
+        <h3 id="description-heading">Описание</h3>
+        <label for="description" class="sr-only">Текст описания</label>
+        <textarea id="description" maxlength="50000" rows="6" placeholder="Вставь или отредактируй описание игры"></textarea>
+        <div class="actions">
+          <label>Формат <select id="format"><option value="text">Обычный текст</option><option value="markdown">Markdown</option></select></label>
+          <button type="button" id="translate">Перевести на русский</button>
+          <a id="manual-translate" href="https://translate.google.com/?sl=auto&amp;tl=ru&amp;op=translate" target="_blank" rel="noopener noreferrer">Перевести в Google</a>
+          <button type="button" id="use-overview" hidden>Взять текст LaunchBox</button>
+        </div>
+        <details id="source" hidden><summary>Текст из LaunchBox</summary><p id="overview"></p></details>
+      </section>
+      <section aria-labelledby="screens-heading">
+        <div class="section-header">
+          <h3 id="screens-heading">Скриншоты</h3>
+          <div class="actions">
+            <a id="image-search" href="https://www.google.com/search?tbm=isch" target="_blank" rel="noopener noreferrer">Искать картинки по названию</a>
+            <button type="button" id="launchbox">Найти в LaunchBox</button>
+          </div>
+        </div>
+        <div id="current-shots" class="shots-current"></div>
+        <div id="launchbox-results" hidden>
+          <div id="launchbox-matches" class="matches"></div>
+          <form id="launchbox-search" class="inline-form">
+            <label>Название игры в LaunchBox <input type="search" id="launchbox-query" maxlength="180" required></label>
+            <button type="submit">Найти по названию</button>
+          </form>
+          <form id="launchbox-id" class="inline-form">
+            <label>Номер игры в LaunchBox <input type="number" id="database-id" min="1" max="9007199254740991" required></label>
+            <button type="submit">Найти по номеру</button>
+          </form>
+          <label id="slot-label" hidden>Куда поставить кадр <select id="slot">
+            <option value="screenshot-01">Скриншот 1</option>
+            <option value="screenshot-02">Скриншот 2</option>
+            <option value="screenshot-03">Скриншот 3</option>
+          </select></label>
+          <div id="screenshots" class="gallery screenshots"></div>
+        </div>
+      </section>
+    </article>
+    <p id="empty" class="empty" hidden>В очереди больше нет игр. Можно сменить фильтр или выбрать игру слева.</p>
+    <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp" hidden>
+  </main>
+  <dialog id="sources">
+    <form id="keys">
+      <h2>Источники</h2>
+      <p class="muted">Ключи действуют до закрытия редактора. Новый ключ заменяет прежний.</p>
+      <label>Ключ SteamGridDB <input type="password" id="grid-key" autocomplete="off" maxlength="256"></label>
+      <a href="https://www.steamgriddb.com/profile/preferences/api" target="_blank" rel="noopener noreferrer">Получить ключ SteamGridDB</a>
+      <p id="key-error" role="status"></p>
+      <div class="actions">
+        <button type="button" id="close-settings">Закрыть</button>
+        <button type="submit" class="primary">Применить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

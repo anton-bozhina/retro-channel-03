@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "gbc",
+  "title": "GBC",
+  "shortTitle": "GBC",
+  "order": 60,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "gambatte"
+  }
+}

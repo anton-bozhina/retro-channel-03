@@ -1,0 +1,22 @@
+{
+  "name": "Retro Channel 03",
+  "short_name": "RETRO CH 03",
+  "lang": "en",
+  "start_url": "../../",
+  "scope": "../../",
+  "display": "standalone",
+  "background_color": "#101318",
+  "theme_color": "#111720",
+  "icons": [
+    {
+      "src": "./app/channel-03-mint-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./app/channel-03-mint-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

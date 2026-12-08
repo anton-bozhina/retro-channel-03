@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob:; script-src 'self' blob: 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title data-i18n="gameSession">Game session</title>
+  <link rel="stylesheet" href="./app/interface.css">
+  <script defer src="./site-config.js"></script>
+  <script defer src="../../local/config.js"></script>
+  <script defer src="./app/modules/config.js"></script>
+  <script defer src="./locale/ru.js"></script>
+  <script defer src="./locale/en.js"></script>
+  <script defer src="./locale/i18n.js"></script>
+  <script defer src="./app/modules/schemas.js"></script>
+  <script defer src="./app/modules/model.js"></script>
+  <script defer src="./app/modules/ui.js"></script>
+  <script defer src="./app/modules/input.js"></script>
+  <script defer src="./app/modules/save-store.js"></script>
+  <script defer src="./app/modules/offline.js"></script>
+  <script defer src="./app/modules/emulator.js"></script>
+  <script defer src="./app/player.js"></script>
+</head>
+<body class="player-page">
+  <button class="player-corner" id="exit" type="button" data-i18n="cancel">Cancel</button>
+  <div id="start-prompt" hidden>
+    <button class="primary" id="enable-audio" type="button" aria-describedby="start-instructions" data-i18n="play">Play</button>
+    <p id="start-instructions" data-i18n="startInstructions">Click, tap the screen, or press Enter.</p>
+  </div>
+  <p id="player-status" role="status" data-i18n="preparingGame">Preparing the game…</p>
+  <div id="emulator"></div>
+  <dialog id="player-menu" class="app-dialog" aria-labelledby="player-menu-title">
+    <div class="dialog-heading"><h2 id="player-menu-title"></h2><button id="continue" type="button" data-i18n="close">Close</button></div>
+    <div class="dialog-body">
+      <p id="save-status" class="form-status" role="status"></p>
+      <div id="save-actions" class="actions"></div>
+    </div>
+  </dialog>
+</body>
+</html>

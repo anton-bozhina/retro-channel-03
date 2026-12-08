@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "dreamcast",
+  "title": "DC",
+  "shortTitle": "DC",
+  "order": 70,
+  "emulation": {
+    "enabled": false,
+    "reason": "В поставляемом EmulatorJS нет ядра для этой платформы. Игра доступна для скачивания при наличии образа."
+  }
+}

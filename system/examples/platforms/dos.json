@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "dos",
+  "title": "DOS",
+  "shortTitle": "DOS",
+  "order": 80,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "dosbox_pure"
+  }
+}

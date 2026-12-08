@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "psx",
+  "title": "PS1",
+  "shortTitle": "PS1",
+  "order": 40,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "pcsx_rearmed",
+    "bios": "psx/scph101.bin",
+    "controller": "dualshock"
+  }
+}

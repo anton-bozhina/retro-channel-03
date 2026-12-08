@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "megadrive",
+  "title": "MD",
+  "shortTitle": "MD",
+  "order": 30,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "genesis_plus_gx"
+  }
+}

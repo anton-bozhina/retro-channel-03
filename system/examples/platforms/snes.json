@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "snes",
+  "title": "SNES",
+  "shortTitle": "SNES",
+  "order": 20,
+  "emulation": {
+    "enabled": true,
+    "adapter": "emulatorjs",
+    "core": "snes9x"
+  }
+}
